@@ -1,0 +1,131 @@
+:root{
+  --pink:#f7a1d3;
+  --purple:#b56ff0;
+  --teal:#52e0cf;
+  --cyan:#7ee2ff;
+
+  --bg-deep:#2b1f46;
+  --card:#1a1530cc;
+  --text:#fff7ff;
+  --accent:#52e0cf;
+
+  --glass:#ffffff14;
+  --glass-brd:#ffffff26;
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  height:100%;
+  background: #ffffff; /* <<< solid white background */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  overscroll-behavior: none;
+}
+
+.stage{
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:16px;
+}
+
+.phone-frame{
+  width:min(100%,420px);
+  aspect-ratio:9/16;
+  background: linear-gradient(180deg, var(--pink), var(--teal));
+  border-radius:24px;
+  position:relative;
+  box-shadow: 0 14px 36px #00000045, inset 0 0 0 2px #ffffff22;
+  overflow:hidden;
+}
+
+/* HUD (score only) */
+.hud{
+  position:absolute; inset:0 0 auto 0;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:10px 12px;
+  backdrop-filter: blur(6px) saturate(130%);
+  background:var(--glass);
+  border-bottom:1px solid var(--glass-brd);
+  z-index:5;
+}
+.score{
+  font-weight:900;
+  padding:.35rem .75rem;
+  background:#0000005a;
+  border:1px solid #ffffff30;
+  border-radius:999px;
+  min-width:2.4rem;
+  text-align:center;
+  letter-spacing:.3px;
+}
+
+canvas#game{
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:1;
+  image-rendering:pixelated;
+  touch-action:none;
+}
+
+.overlay{
+  position:absolute; inset:0;
+  display:grid; place-items:center;
+  background: linear-gradient(#00000010, #00000055);
+  z-index:4;
+  pointer-events:none;
+}
+.overlay .card{ pointer-events:auto; }
+
+.card{
+  width:min(90%, 340px);
+  background:var(--card);
+  border:1px solid #ffffff2d;
+  padding:18px 16px;
+  border-radius:16px;
+  box-shadow: 0 16px 28px #00000055;
+  text-align:center;
+}
+.card h1{margin:0 0 8px; font-size:1.4rem}
+.card p{margin:0 0 12px; opacity:.95}
+.card button{
+  background:var(--accent);
+  color:#0a1222;
+  border:none;
+  font-weight:900;
+  padding:.7rem 1rem;
+  border-radius:999px;
+  cursor:pointer;
+  transition: transform .1s ease, box-shadow .1s ease;
+  box-shadow: 0 8px 16px #00e1a86e;
+}
+.card button:active{ transform: translateY(1px) }
+
+.footer{
+  position:absolute; inset:auto 8px 8px 8px;
+  display:flex; justify-content:flex-end; gap:8px;
+  z-index:6;
+}
+button.ghost{
+  border:1px solid #ffffff38;
+  background:#00000038;
+  color:var(--text);
+  padding:.45rem .7rem;
+  border-radius:12px;
+  cursor:pointer;
+  backdrop-filter: blur(6px);
+}
+
+.toast{
+  position:absolute; left:50%; top:64px; transform:translateX(-50%);
+  padding:.45rem .7rem; border-radius:10px;
+  background:#00000066; border:1px solid #ffffff33;
+  display:none; z-index:7;
+}
+.toast.show{display:block; animation:fade .8s ease both}
+@keyframes fade{from{opacity:0; transform:translateX(-50%) translateY(-4px)} to{opacity:1; transform:translateX(-50%) translateY(0)}}
